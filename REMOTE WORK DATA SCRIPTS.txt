@@ -1,0 +1,67 @@
+# Data Preparation Scripts
+
+import pandas as pd
+
+df2020=pd.read_csv('2020_rws.csv')
+df2021=pd.read_csv("2021_rws.csv")
+
+df2020.head()
+
+# column names
+df2020.columns
+df2021.columns
+
+df2020.info()
+df2021.info()
+
+
+# finding common variables
+
+cols2020 = set(df2020.columns)
+cols2021 = set(df2021.columns)
+
+common_vars = cols2020.intersection(cols2021)
+only_2020 = cols2020 - cols2021
+only_2021 = cols2021 - cols2020
+
+print("Common Variables:", len(common_vars))
+print("2020 Only:", len(only_2020))
+print("2021 Only:", len(only_2021))
+
+
+# missing responses
+missing_2020=df2020.isnull().sum()
+missing_2021=df2021.isnull().sum()
+
+print(missing_2020)
+print(missing_2021)
+
+# missing values 
+missing_2020_value=missing_2020[missing_2020 > 0]
+print(missing_2020_value)
+
+missing_2021=df2021.isnull().sum()
+missing_2021_value=missing_2021[missing_2021 > 0]
+print(missing_2021_value)
+
+# checking for duplicates
+
+dups_2020=df2020.duplicated().sum()
+dups_2021=df2021.duplicated().sum()
+
+print(dups_2020)
+print(dups_2021)
+
+# Data Exploration
+
+for col in df2020.columns:
+    if df2020[col].nunique() < 50: 
+        print(f"--- {col} ---")
+        print(df2020[col].value_counts(dropna=False))
+        print()
+
+for col in df2021.columns:
+    if df2021[col].nunique() < 50: 
+        print(f"--- {col} ---")
+        print(df2021[col].value_counts(dropna=False))
+        print()
